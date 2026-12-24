@@ -24,11 +24,8 @@ Página estática (HTML, CSS e JavaScript). Para ver, abra o `index.html` no nav
 | `12-depoimento-3` | 900 × 1600 px | Print real de depoimento (3) |
 | `13-depoimento-4` | 900 × 1600 px | Print real de depoimento (4) |
 | `14-chaveiro-confiante` | 1400 × 933 px | Foto: chaveiro confiante ao lado do carro de serviço |
-| `15-bonus-kit` | 800 × 1000 px | Capa do bônus 1: Kit Inicial |
-| `16-bonus-calculadora` | 800 × 1000 px | Capa do bônus 2: Calculadora de Preço |
-| `17-bonus-mensagens` | 800 × 1000 px | Capa do bônus 3: Mensagens Prontas |
-| `18-bonus-documentos` | 800 × 1000 px | Capa do bônus 4: Documentos |
-| `19-oferta-completa` | 1200 × 800 px | Mockup do ebook com as 4 capas dos bônus (fundo transparente) |
+| `18-bonus-documentos` | 800 × 1000 px | Capa do bônus: Documentos |
+| `19-oferta-completa` | 1200 × 800 px | Mockup do ebook com a capa do bônus (fundo transparente) |
 
 A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a primeira imagem. Use só prints reais.
 
@@ -36,7 +33,7 @@ A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a pri
 
 - **Link de pagamento:** cole em `checkout`, no começo do `script.js`.
 - **Rodapé:** inclua CNPJ ou CPF e um contato de atendimento.
-- **Conteúdo:** a página promete 18 módulos, 64 capítulos, exercícios, consulta rápida e 4 bônus. O ebook precisa entregar tudo isso.
+- **Conteúdo:** a página promete 18 módulos, 64 capítulos, exercícios, consulta rápida e o bônus Documentos do Atendimento. O ebook precisa entregar tudo isso.
 
 ## Onde mudar
 
