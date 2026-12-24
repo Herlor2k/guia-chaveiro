@@ -1,7 +1,7 @@
 /* ============ CONFIGURAÇÃO ============ */
 const CONFIG = {
-  // Cole aqui o link de pagamento (Hotmart, Kiwify, Cakto...).
-  checkout: "",
+  // Link de pagamento usado nos botões de compra.
+  checkout: "https://pay.wiapy.com/8HoEJsjBb_z",
 };
 
 /* ---------- Links de pagamento ---------- */

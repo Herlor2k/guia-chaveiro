@@ -247,6 +247,8 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .offer .btn{width:100%}
 .anchor{background:#fff1e6;border-radius:12px;padding:14px 18px;font-size:.98rem;line-height:1.45;color:#5c2700;margin-bottom:22px;text-align:center}
 .offer-foot{text-align:center;font-size:.95rem;color:var(--muted);margin-top:18px}
+.zap{display:flex;align-items:center;gap:12px;margin-top:22px;padding:13px 16px;border-radius:12px;background:#e6f7ec;color:#0d3d22;font-size:.98rem;line-height:1.4}
+.zap svg{flex:none;width:32px;height:32px}
 .pay-note{margin-top:14px;text-align:center;font-weight:600;color:var(--orange-ink)}
 
 /* ---------- 11. Garantia e 12. Passos ---------- */

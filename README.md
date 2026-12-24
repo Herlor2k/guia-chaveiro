@@ -31,7 +31,7 @@ A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a ima
 
 ## Antes de publicar
 
-- **Link de pagamento:** cole em `checkout`, no começo do `script.js`.
+- **Link de pagamento:** já está em `checkout`, no começo do `script.js`. Para trocar, mude ali.
 - **Rodapé:** inclua CNPJ ou CPF e um contato de atendimento.
 - **Conteúdo:** a página promete 18 módulos, 64 capítulos, exercícios, consulta rápida e o bônus Documentos do Atendimento. O ebook precisa entregar tudo isso.
 
