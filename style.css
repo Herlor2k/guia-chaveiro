@@ -95,7 +95,6 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .dark .slot-ph{border-color:rgba(34,211,238,.45);color:#e2f7ff}
 .dark .slot-ph small{color:#a9c8e4}
 .slot.ok{background:none}
-.slot.ok .slot-ph{display:none}
 
 /* ---------- Barra do topo ---------- */
 .topbar{background:var(--navy-950);color:#d7e8fa;text-align:center;font-size:.92rem;font-weight:600;padding:10px 20px}

@@ -23,22 +23,38 @@ document.querySelectorAll("[data-checkout]").forEach((a) => {
 
 /* ---------- Espaços de imagem ----------
    Cada .slot procura img/<nome>.webp, depois .png e .jpg.
-   Enquanto o arquivo não existe, o espaço reservado continua visível. */
+   Se nenhum existir, aparece o aviso com o nome e o tamanho da imagem. */
 const ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg>';
+
+function showEmpty(slot) {
+  // Depoimento que ainda não existe não aparece para o visitante.
+  if (slot.closest("[data-auto]")) return slot.closest("li").remove();
+  const n = slot.dataset.img.split("-")[0];
+  const ph = document.createElement("div");
+  ph.className = "slot-ph";
+  ph.innerHTML = `${ICON}<b>Imagem ${n}</b><span></span><small>${slot.dataset.img} · ${slot.dataset.size} px</small>`;
+  ph.querySelector("span").textContent = slot.dataset.label;
+  slot.append(ph);
+}
 
 function loadSlot(slot) {
   const exts = ["webp", "png", "jpg"];
   const next = () => {
     const ext = exts.shift();
-    if (!ext) return;
+    if (!ext) return showEmpty(slot);
     const img = new Image();
     img.alt = slot.dataset.alt || "";
     img.decoding = "async";
     img.onload = () => {
       slot.append(img);
       slot.classList.add("ok");
-      slot.closest("[data-auto]")?.removeAttribute("hidden");
+      const auto = slot.closest("[data-auto][hidden]");
+      if (auto) {
+        // O primeiro depoimento existe: mostra a seção e procura os outros.
+        auto.hidden = false;
+        auto.querySelectorAll(".slot:not(.ok)").forEach(loadSlot);
+      }
     };
     img.onerror = next;
     img.src = `img/${slot.dataset.img}.${ext}`;
@@ -47,28 +63,27 @@ function loadSlot(slot) {
 }
 
 const slots = [...document.querySelectorAll(".slot")];
-slots.forEach((slot) => {
-  const n = slot.dataset.img.split("-")[0];
-  const ph = document.createElement("div");
-  ph.className = "slot-ph";
-  ph.innerHTML = `${ICON}<b>Imagem ${n}</b><span></span><small>${slot.dataset.img} · ${slot.dataset.size} px</small>`;
-  ph.querySelector("span").textContent = slot.dataset.label;
-  slot.append(ph);
-});
-
 const slotIO = new IntersectionObserver(
   (entries) =>
     entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      slotIO.unobserve(en.target);
-      loadSlot(en.target);
+      if (!en.isIntersecting || en.target.dataset.pedida) return;
+      // Na galeria que arrasta para o lado, carrega todas as fotos juntas.
+      const galeria = en.target.closest(".places");
+      (galeria ? galeria.querySelectorAll(".slot") : [en.target]).forEach((s) => {
+        s.dataset.pedida = "1";
+        slotIO.unobserve(s);
+        loadSlot(s);
+      });
     }),
   { rootMargin: "900px" }
 );
-slots.forEach((s) =>
-  // Slots em seção escondida (depoimentos) ou aba fechada carregam direto.
-  s.closest("[hidden]") ? loadSlot(s) : slotIO.observe(s)
-);
+slots.forEach((s) => {
+  const auto = s.closest("[data-auto]");
+  // Depoimentos: procura só o primeiro. Os outros vêm depois, se ele existir.
+  if (auto) return s === auto.querySelector(".slot") && loadSlot(s);
+  // O topo carrega na hora. Aba fechada também, porque não entra na tela.
+  s.closest(".hero, [hidden]") ? loadSlot(s) : slotIO.observe(s);
+});
 
 /* ---------- Comparador ---------- */
 const ba = document.querySelector(".ba");
