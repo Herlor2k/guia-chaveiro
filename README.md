@@ -25,7 +25,7 @@ Página estática (HTML, CSS e JavaScript). Para ver, abra o `index.html` no nav
 | `13-depoimento-4` | 900 × 1600 px | Print real de depoimento (4) |
 | `14-chaveiro-confiante` | 1400 × 933 px | Foto: chaveiro confiante ao lado do carro de serviço |
 | `18-bonus-documentos` | 800 × 1000 px | Capa do bônus: Documentos |
-| `19-oferta-completa` | 1200 × 800 px | Mockup do ebook com a capa do bônus (fundo transparente) |
+| `19-oferta-completa` | 1200 × 800 px | Mockup só do ebook (fundo transparente) |
 
 A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a primeira imagem. Use só prints reais.
 
