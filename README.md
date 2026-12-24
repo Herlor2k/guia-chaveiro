@@ -37,6 +37,6 @@ A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a pri
 
 ## Onde mudar
 
-- **Textos e preço:** `index.html` (o preço aparece em mais de um lugar, procure por `29`).
+- **Textos e preço:** `index.html` (o preço aparece em mais de um lugar, procure por `14`).
 - **Cores:** começo do `style.css`.
 - **Faixas de preço dos serviços:** vêm de uma reportagem da [Catraca Livre, de março de 2026](https://catracalivre.com.br/noticias/quanto-custa-contratar-um-chaveiro-em-marco-de-2026/).
