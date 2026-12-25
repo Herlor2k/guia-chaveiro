@@ -37,6 +37,6 @@ A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a ima
 
 ## Onde mudar
 
-- **Textos e preço:** `index.html` (o preço aparece em mais de um lugar, procure por `14`).
+- **Textos e preço:** `index.html` (o preço aparece em mais de um lugar, procure por `14`). Mude também `preco`, no começo do `script.js`, que é o valor enviado ao Pixel.
 - **Cores:** começo do `style.css`.
 - **Faixas de preço dos serviços:** vêm de uma reportagem da [Catraca Livre, de março de 2026](https://catracalivre.com.br/noticias/quanto-custa-contratar-um-chaveiro-em-marco-de-2026/).

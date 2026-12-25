@@ -2,12 +2,35 @@
 const CONFIG = {
   // Link de pagamento usado nos botões de compra.
   checkout: "https://pay.wiapy.com/8HoEJsjBb_z",
+  // Preço enviado ao Pixel. Se mudar o preço na página, mude aqui também.
+  preco: 14.9,
 };
 
-/* ---------- Links de pagamento ---------- */
+/* ---------- Links de pagamento ----------
+   O clique avisa o Pixel (InitiateCheckout) e só então abre o checkout. */
+let saindo = false;
+window.addEventListener("pageshow", () => (saindo = false));
+
+function irParaCheckout(e) {
+  if (saindo) return e.preventDefault(); // clique repetido
+  if (typeof fbq !== "function") return; // sem Pixel, segue o link normal
+  fbq("track", "InitiateCheckout", {
+    value: CONFIG.preco,
+    currency: "BRL",
+    content_name: "Profissão Chaveiro",
+    num_items: 1,
+  });
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; // abriu em outra aba
+  e.preventDefault();
+  saindo = true;
+  // Tempo curto para o aviso sair antes de trocar de página.
+  setTimeout(() => (location.href = CONFIG.checkout), 300);
+}
+
 document.querySelectorAll("[data-checkout]").forEach((a) => {
   if (CONFIG.checkout) {
     a.href = CONFIG.checkout;
+    a.addEventListener("click", irParaCheckout);
     return;
   }
   a.addEventListener("click", (e) => {
