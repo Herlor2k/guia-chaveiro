@@ -108,12 +108,6 @@ slots.forEach((s) => {
   s.closest(".hero, [hidden]") ? loadSlot(s) : slotIO.observe(s);
 });
 
-/* ---------- Comparador ---------- */
-const ba = document.querySelector(".ba");
-ba.querySelector("input").addEventListener("input", (e) =>
-  ba.style.setProperty("--x", `${e.target.value}%`)
-);
-
 /* ---------- Abas ---------- */
 const tabs = [...document.querySelectorAll("[role=tab]")];
 function openTab(tab, focus) {
