@@ -160,11 +160,6 @@ askBtns.forEach((b, i) =>
   })
 );
 
-/* ---------- Módulos no celular ---------- */
-document.querySelector(".more").addEventListener("click", () =>
-  document.querySelector(".mods").classList.add("all")
-);
-
 /* ---------- Conta de serviços ---------- */
 const qtd = document.getElementById("qtd");
 const valor = document.getElementById("valor");
