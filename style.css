@@ -119,6 +119,16 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .fact b{font-stretch:78%;font-weight:850;font-size:1.75rem;line-height:1;color:#ffb27a;white-space:nowrap}
 .fact span{font-size:.95rem;line-height:1.4;color:#c9dcf1}
 
+/* ---------- 2. Chave 3D na divisa ----------
+   O elemento tem altura zero. As duas seções abrem espaço para ele. */
+:root{--chave:310px}
+.chave{position:relative;z-index:3;height:0;pointer-events:none}
+.chave [data-cena]{width:var(--chave);height:var(--chave);margin:0 auto;transform:translateY(calc(-50% + 13px))}
+.chave img{width:100%;height:100%}
+.chave img,.chave canvas{filter:drop-shadow(0 16px 14px rgba(6,25,58,.3))}
+.hero{padding-bottom:calc(var(--chave)/2 + 22px)}
+.chave + section{padding-top:calc(var(--chave)/2 + 48px)}
+
 /* ---------- 3. Por dentro ---------- */
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:42px}
 .tabs button{min-height:46px;padding:10px 22px;border-radius:99px;background:transparent;border:1.5px solid rgba(168,241,251,.3);color:#d7e8fa;font-weight:600;cursor:pointer;
@@ -269,7 +279,8 @@ footer p{max-width:78ch}
 /* ---------- Tablet ---------- */
 @media (max-width:960px){
   section{padding:88px 0 72px}
-  .hero{padding:26px 0 64px}
+  :root{--chave:260px}
+  .hero{padding-top:26px}
   .hero-grid,.panel{grid-template-columns:1fr;gap:38px}
   .hero-grid{margin-top:34px}
   .hero-grid .slot{max-width:560px;width:100%;margin-inline:auto}
@@ -281,6 +292,7 @@ footer p{max-width:78ch}
 /* ---------- Celular ---------- */
 @media (max-width:640px){
   body{font-size:16.5px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  :root{--chave:230px}
   section{padding:76px 0 60px}
   .head{margin-bottom:34px}
   .hero .btn,.cta .btn{width:100%}
@@ -317,10 +329,9 @@ footer p{max-width:78ch}
 
 /* Palco 3D: a imagem de reserva aparece até a cena ficar pronta */
 [data-cena]{position:relative}
-[data-cena] canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease;pointer-events:none}
-[data-cena]>:not(canvas){transition:opacity .5s ease}
-[data-cena].cena-ok canvas{opacity:1}
-[data-cena].cena-ok>:not(canvas){opacity:0}
+[data-cena] canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none}
+[data-cena].cena-ok canvas{visibility:visible}
+[data-cena].cena-ok>:not(canvas){visibility:hidden}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

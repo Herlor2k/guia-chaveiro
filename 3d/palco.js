@@ -10,9 +10,13 @@ const poucoMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function abre3d() {
   if (navigator.connection?.saveData) return false; // modo de economia de dados
   try {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    return !!gl;
+    // Sem placa de vídeo, o 3D roda travado. Nesse caso fica a imagem de reserva.
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const placa = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|software|basic render/i.test(placa);
   } catch {
     return false;
   }
@@ -34,7 +38,9 @@ async function montar(el) {
   // Luz de estúdio. Sem ela, metal fica preto.
   function iluminar() {
     const pmrem = new THREE.PMREMGenerator(renderer);
-    cena.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+    // A cena pode trazer a própria luz, exportando ambiente(THREE).
+    const sala = modulo.ambiente?.(THREE) ?? new THREE.RoomEnvironment();
+    cena.environment = pmrem.fromScene(sala, 0.04).texture;
     pmrem.dispose();
   }
   iluminar();
@@ -59,7 +65,8 @@ async function montar(el) {
     const w = el.clientWidth;
     const h = el.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    // Cena pequena é sempre desenhada em dobro, para a borda sair lisa em tela comum.
+    renderer.setPixelRatio(w * h < 400000 ? 2 : Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     obra.ajustar?.(w, h);

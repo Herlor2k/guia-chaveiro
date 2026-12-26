@@ -26,6 +26,7 @@ Página estática (HTML, CSS e JavaScript). Para ver, abra o `index.html` no nav
 | `14-chaveiro-confiante` | 1400 × 933 px | Foto: chaveiro confiante ao lado do carro de serviço |
 | `18-bonus-documentos` | 800 × 1000 px | Mockup do bônus: Documentos (fundo transparente) |
 | `19-oferta-completa` | 1200 × 800 px | Mockup só do ebook (fundo transparente) |
+| `20-chave-3d` | 640 × 640 px | Imagem parada da chave 3D, usada como reserva |
 
 A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a imagem `10-depoimento-1`. Coloque em ordem, sem pular números. Use só prints reais.
 
@@ -37,14 +38,20 @@ A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a ima
 
 ## Animação 3D (Three.js)
 
-O Three.js 0.188.0 está pronto na pasta `3d`, mas a página ainda não usa nenhuma cena. Enquanto não houver uma, o visitante não baixa nada a mais.
+A chave que gira entre o topo e a seção "Veja por dentro" é feita em 3D. Ela gira devagar o tempo todo e acelera quando a pessoa desce a página.
 
-1. Copie `3d/cenas/exemplo.js` com um nome novo, por exemplo `chave.js`, e monte a cena ali.
-2. No `index.html`, crie o lugar da cena com a imagem de reserva dentro: `<div data-cena="chave" style="aspect-ratio:1"><img src="img/reserva.webp" alt="..."></div>`.
+| O que mudar | Onde |
+|---|---|
+| Velocidade normal, velocidade máxima, força da aceleração e inclinação | começo do `3d/cenas/chave.js` |
+| Tamanho da chave | `--chave`, no `style.css` (computador, tablet e celular) |
+| Cor do metal | `color`, no `3d/cenas/chave.js` |
+| Formato da chave | `3d/fonte/chave_cad.py` (Python com a biblioteca `cadquery`), que gera o `3d/modelos/chave.glb` |
 
-- **Arquivos:** `3d/palco.js` cuida de tamanho, luz, pausa fora da tela e imagem de reserva. `3d/three.min.js` é a biblioteca, com o `GLTFLoader` (modelos `.glb`) e o `RoomEnvironment` (luz de estúdio) incluídos.
+- **Imagem de reserva:** `img/20-chave-3d.webp` aparece enquanto o 3D carrega e em aparelhos que não abrem 3D ou não têm placa de vídeo. Se mudar a cor ou o formato, troque essa imagem também.
+- **Peso:** o 3D só é baixado depois que a página inteira carregou, e pausa quando a chave sai da tela.
 - **Para ver no computador:** o 3D não abre com dois cliques no `index.html`. Use um servidor local, por exemplo `npx serve`.
-- **Para atualizar a biblioteca:** o pacote oficial não traz versão compactada. Instale `three` e `esbuild`, crie um arquivo que exporte `three`, `GLTFLoader` e `RoomEnvironment` e gere com `npx esbuild entrada.js --bundle --minify --format=esm --target=es2020 --outfile=3d/three.min.js`.
+- **Outra cena:** crie `3d/cenas/nome.js` a partir do `exemplo.js` e coloque no HTML um elemento com `data-cena="nome"` e uma imagem de reserva dentro.
+- **Biblioteca:** `3d/three.min.js` é o Three.js 0.188.0 só com as peças usadas. A lista está em `3d/fonte/three-enxuto.js`. Se uma cena nova precisar de outra peça, inclua ali e gere de novo com `npx esbuild 3d/fonte/three-enxuto.js --bundle --minify --format=esm --target=es2020 --outfile=3d/three.min.js` (precisa ter `three` e `esbuild` instalados).
 
 ## Onde mudar
 
