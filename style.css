@@ -315,6 +315,13 @@ footer p{max-width:78ch}
   .sticky .btn{min-height:50px;padding:11px 22px 12px;font-size:1.08rem;box-shadow:0 4px 0 var(--orange-deep)}
 }
 
+/* Palco 3D: a imagem de reserva aparece até a cena ficar pronta */
+[data-cena]{position:relative}
+[data-cena] canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease;pointer-events:none}
+[data-cena]>:not(canvas){transition:opacity .5s ease}
+[data-cena].cena-ok canvas{opacity:1}
+[data-cena].cena-ok>:not(canvas){opacity:0}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}

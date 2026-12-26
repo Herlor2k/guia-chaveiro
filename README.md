@@ -15,9 +15,9 @@ Página estática (HTML, CSS e JavaScript). Para ver, abra o `index.html` no nav
 | `03-pagina-chave-carro` | 800 × 1130 px | Página do ebook: tipos de chave de carro |
 | `04-pagina-precos` | 800 × 1130 px | Página do ebook: como montar a tabela de preços |
 | `05-pagina-clientes` | 800 × 1130 px | Página do ebook: primeiros clientes |
-| `06-celular-onibus` | 800 × 1200 px | Foto: lendo o guia no celular, no ônibus |
-| `07-bancada-treino` | 800 × 1200 px | Foto: treinando numa fechadura, com o guia ao lado |
-| `08-atendimento-porta` | 800 × 1200 px | Foto: chaveiro consultando o celular na porta do cliente |
+| `06-carro` | 800 × 1200 px | Foto: guia aberto no celular, com o carro parado |
+| `07-bancada` | 800 × 1200 px | Foto: treinando com um cilindro na bancada, com o guia na mesa |
+| `08-porta` | 800 × 1200 px | Foto: guia aberto no celular, na porta do cliente |
 | `09-computador-noite` | 800 × 1200 px | Foto: lendo o guia no computador, à noite |
 | `10-depoimento-1` | 900 × 1600 px | Print real de depoimento (1) |
 | `11-depoimento-2` | 900 × 1600 px | Print real de depoimento (2) |
@@ -34,6 +34,17 @@ A seção de depoimentos (10 a 13) fica escondida e aparece quando existir a ima
 - **Link de pagamento:** já está em `checkout`, no começo do `script.js`. Para trocar, mude ali.
 - **Rodapé:** inclua CNPJ ou CPF e um contato de atendimento.
 - **Conteúdo:** a página promete 18 módulos, 64 capítulos, exercícios, consulta rápida e o bônus Documentos do Atendimento. O ebook precisa entregar tudo isso.
+
+## Animação 3D (Three.js)
+
+O Three.js 0.188.0 está pronto na pasta `3d`, mas a página ainda não usa nenhuma cena. Enquanto não houver uma, o visitante não baixa nada a mais.
+
+1. Copie `3d/cenas/exemplo.js` com um nome novo, por exemplo `chave.js`, e monte a cena ali.
+2. No `index.html`, crie o lugar da cena com a imagem de reserva dentro: `<div data-cena="chave" style="aspect-ratio:1"><img src="img/reserva.webp" alt="..."></div>`.
+
+- **Arquivos:** `3d/palco.js` cuida de tamanho, luz, pausa fora da tela e imagem de reserva. `3d/three.min.js` é a biblioteca, com o `GLTFLoader` (modelos `.glb`) e o `RoomEnvironment` (luz de estúdio) incluídos.
+- **Para ver no computador:** o 3D não abre com dois cliques no `index.html`. Use um servidor local, por exemplo `npx serve`.
+- **Para atualizar a biblioteca:** o pacote oficial não traz versão compactada. Instale `three` e `esbuild`, crie um arquivo que exporte `three`, `GLTFLoader` e `RoomEnvironment` e gere com `npx esbuild entrada.js --bundle --minify --format=esm --target=es2020 --outfile=3d/three.min.js`.
 
 ## Onde mudar
 

@@ -135,9 +135,9 @@ fbq('track', 'PageView');
       <p class="lead">O guia é um PDF. Abre em qualquer celular, tablet ou computador, e dá para imprimir.</p>
     </div>
     <ul class="places">
-      <li><div class="slot" style="--ar:2/3" data-img="06-celular-onibus" data-label="Foto: lendo o guia no celular, no ônibus" data-size="800 × 1200" data-alt="Pessoa lendo o guia no celular dentro do ônibus"></div><p>No celular, a caminho do trabalho</p></li>
-      <li><div class="slot" style="--ar:2/3" data-img="07-bancada-treino" data-label="Foto: treinando numa fechadura, com o guia ao lado" data-size="800 × 1200" data-alt="Pessoa treinando em uma fechadura com o guia ao lado"></div><p>Na mesa de casa, treinando</p></li>
-      <li><div class="slot" style="--ar:2/3" data-img="08-atendimento-porta" data-label="Foto: chaveiro consultando o celular na porta do cliente" data-size="800 × 1200" data-alt="Chaveiro consultando o guia no celular durante um atendimento"></div><p>Na porta do cliente</p></li>
+      <li><div class="slot" style="--ar:2/3" data-img="06-carro" data-label="Foto: guia aberto no celular, com o carro parado" data-size="800 × 1200" data-alt="Pessoa lendo o guia no celular dentro do carro parado, com a bolsa de ferramentas ao lado"></div><p>No carro parado, antes de atender</p></li>
+      <li><div class="slot" style="--ar:2/3" data-img="07-bancada" data-label="Foto: treinando com um cilindro na bancada, com o guia na mesa" data-size="800 × 1200" data-alt="Pessoa examinando um cilindro na bancada, com o guia sobre a mesa"></div><p>Na bancada, treinando</p></li>
+      <li><div class="slot" style="--ar:2/3" data-img="08-porta" data-label="Foto: guia aberto no celular, na porta do cliente" data-size="800 × 1200" data-alt="Chaveiro consultando o guia no celular durante um atendimento"></div><p>Na porta do cliente</p></li>
       <li><div class="slot" style="--ar:2/3" data-img="09-computador-noite" data-label="Foto: lendo o guia no computador, à noite" data-size="800 × 1200" data-alt="Pessoa lendo o guia no computador à noite"></div><p>No computador, depois do expediente</p></li>
     </ul>
   </div>
@@ -369,5 +369,7 @@ fbq('track', 'PageView');
 <div class="sticky"><span>Guia + bônus<b>R$ 14,90</b></span><a class="btn" href="#oferta">Quero começar</a></div>
 
 <script src="script.js"></script>
+<!-- Palco 3D: o Three.js só é baixado se existir um elemento com data-cena na página -->
+<script type="module">if (document.querySelector("[data-cena]")) import("./3d/palco.js");</script>
 </body>
 </html>
