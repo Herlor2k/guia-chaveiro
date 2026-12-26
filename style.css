@@ -174,7 +174,8 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .stats li{background:var(--navy-900);color:#d7e8fa;border-radius:var(--radius);padding:20px 14px;text-align:center;font-size:.97rem;line-height:1.35}
 .stats b{display:block;font-stretch:78%;font-weight:850;font-size:2.5rem;line-height:1.05;color:var(--cyan)}
 .stats li:nth-child(3) b{color:#ff9d57}
-.mapa{max-width:900px;margin:0 auto}
+.mapa{display:block;max-width:900px;margin:0 auto}
+.mapa img{width:100%;height:auto;border-radius:var(--radius)}
 .mods-note{text-align:center;margin-top:24px;color:var(--muted)}
 
 /* ---------- 8. Para quem é ---------- */
@@ -294,7 +295,6 @@ footer p{max-width:78ch}
   .bonus .slot{width:60%;margin-inline:auto}
   .bonus h3{font-size:1.6rem}
   .stats{grid-template-columns:1fr 1fr}
-  .mapa{margin-inline:-20px;border-radius:0}
   .who li{padding:20px 22px}
   .offer-body{padding:20px 20px 26px}
   .guarantee{grid-template-columns:1fr;gap:26px;text-align:center}

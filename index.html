@@ -186,7 +186,11 @@ fbq('track', 'PageView');
       <li><b>5</b>de chaveiro automotivo</li>
       <li><b>3</b>de preço e clientes</li>
     </ul>
-    <div class="slot mapa" style="--ar:3/2" data-img="15-modulos" data-label="Imagem dos 18 módulos em 4 partes" data-size="1536 × 1024" data-alt="Os 18 módulos do guia em 4 partes. Fundamentos: módulos 01 a 04. Residencial: módulos 05 a 10. Automotivo: módulos 11 a 15. Preço e clientes: módulos 16 a 18."></div>
+    <!-- A imagem em pé é a principal. A deitada só aparece em telas a partir de 641 px. -->
+    <picture class="mapa">
+      <source media="(min-width:641px)" srcset="img/15-modulos.webp" width="1536" height="1024">
+      <img src="img/15-modulos-celular.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Os 18 módulos do guia em 4 partes. Fundamentos: módulos 01 a 04. Residencial: módulos 05 a 10. Automotivo: módulos 11 a 15. Preço e clientes: módulos 16 a 18.">
+    </picture>
     <p class="mods-note">Os capítulos práticos trazem exercícios de treino e páginas de consulta rápida.</p>
   </div>
 </section>

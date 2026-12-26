@@ -24,7 +24,8 @@ Página estática (HTML, CSS e JavaScript). Para ver, abra o `index.html` no nav
 | `12-depoimento-3` | 900 × 1600 px | Print real de depoimento (3) |
 | `13-depoimento-4` | 900 × 1600 px | Print real de depoimento (4) |
 | `14-chaveiro-confiante` | 1400 × 933 px | Foto: chaveiro confiante ao lado do carro de serviço |
-| `15-modulos` | 1536 × 1024 px | Imagem dos 18 módulos em 4 partes |
+| `15-modulos-celular` | 1024 × 1536 px | Imagem dos 18 módulos, em pé, para o celular (só `.webp`) |
+| `15-modulos` | 1536 × 1024 px | A mesma imagem, deitada, para computador e tablet (só `.webp`) |
 | `18-bonus-documentos` | 800 × 1000 px | Mockup do bônus: Documentos (fundo transparente) |
 | `19-oferta-completa` | 1200 × 800 px | Mockup só do ebook (fundo transparente) |
 | `20-chave-3d` | 640 × 640 px | Imagem parada da chave 3D, usada como reserva |
